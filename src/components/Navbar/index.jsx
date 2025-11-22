@@ -3,80 +3,109 @@ import { styled, alpha } from "@mui/material/styles";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
-
 import Typography from "@mui/material/Typography";
 import InputBase from "@mui/material/InputBase";
-
 import SearchIcon from "@mui/icons-material/Search";
-import SelectorComponent from '../Selector'
+import SelectorComponent from "../Selector";
+import { setSearchMovie } from "../../slice/movieSlice";
+import { useDispatch, useSelector } from "react-redux";
+// import {RalewayWoff2} from './fonts/Raleway-Regular.woff2';
 
+
+// 🔵 GLASS EFFECT SEARCH BAR
 const Search = styled("div")(({ theme }) => ({
   position: "relative",
-  borderRadius: theme.shape.borderRadius,
-  backgroundColor: alpha(theme.palette.common.white, 0.15),
+  borderRadius: "20px",
+  background: "rgba(255, 255, 255, 0.12)",
+  backdropFilter: "blur(8px)",
+  WebkitBackdropFilter: "blur(8px)",
+  border: "1px solid rgba(255,255,255,0.2)",
+  padding: "3px 10px",
+  marginLeft: "20px",
+  transition: "0.3s ease",
+  width: "250px",
+
   "&:hover": {
-    backgroundColor: alpha(theme.palette.common.white, 0.25),
+    background: "rgba(255, 255, 255, 0.18)",
   },
-  marginRight: theme.spacing(2),
-  marginLeft: 0,
-  width: "100%",
-  [theme.breakpoints.up("sm")]: {
-    marginLeft: theme.spacing(3),
-    width: "auto",
+
+  [theme.breakpoints.down("sm")]: {
+    width: "180px",
   },
 }));
 
-const SearchIconWrapper = styled("div")(({ theme }) => ({
-  padding: theme.spacing(0, 2),
+// 🔵 SEARCH ICON STYLE
+const SearchIconWrapper = styled("div")(() => ({
+  padding: "0 10px",
   height: "100%",
   position: "absolute",
   pointerEvents: "none",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
+  opacity: 0.8,
 }));
 
+// 🔵 SEARCH INPUT STYLE
 const StyledInputBase = styled(InputBase)(({ theme }) => ({
-  color: "inherit",
+  color: "#fff",
+  fontSize: "15px",
   "& .MuiInputBase-input": {
-    padding: theme.spacing(1, 1, 1, 0),
-    // vertical padding + font size from searchIcon
-    paddingLeft: `calc(1em + ${theme.spacing(4)})`,
-    transition: theme.transitions.create("width"),
-    width: "100%",
-    [theme.breakpoints.up("md")]: {
-      width: "20ch",
-    },
+    padding: "8px 8px 8px 40px",
   },
 }));
 
 export default function Navbar() {
+  const dispatch = useDispatch();
+  const { searchMovie } = useSelector((state) => state.movie);
+
+  const movieSearch = (e) => {
+    dispatch(setSearchMovie(e.target.value));
+  };
+
   return (
     <Box sx={{ flexGrow: 1 }}>
-      <AppBar position="static">
+      <AppBar
+        position="static"
+        sx={{
+          background: "linear-gradient(90deg, #0F2027, #203A43, #2C5364)",
+          padding: "8px 0",
+          boxShadow: "0 3px 15px rgba(0,0,0,0.3)",
+        }}
+      >
         <Toolbar>
+          {/* 🔵 LOGO */}
           <Typography
-            variant="h6"
-            noWrap
-            component="div"
-            sx={{ display: { xs: "none", sm: "block" } }}
+            variant="h5"
+            sx={{
+              fontWeight: "bold",
+              fontFamily: "'Times New Roman', serif",
+              letterSpacing: "2px",
+              fontStyle: 'italic'
+            }}
           >
             RK-MOVIES
           </Typography>
+
+          {/* 🔵 SEARCH BAR */}
           <Search>
             <SearchIconWrapper>
-              <SearchIcon />
+              <SearchIcon sx={{ color: "#fff" }} />
             </SearchIconWrapper>
+
             <StyledInputBase
-              placeholder="Search…"
-              inputProps={{ "aria-label": "search" }}
+              placeholder="Search movies…"
+              value={searchMovie}
+              onChange={movieSearch}
             />
           </Search>
+
           <Box sx={{ flexGrow: 1 }} />
-          <Box sx={{ display: { xs: "none", md: "flex" } }}></Box>
-          <SelectorComponent/>
-          <SelectorComponent/>
-          <SelectorComponent/>
+
+          {/* 🔵 DROPDOWNS */}
+          <SelectorComponent />
+          <SelectorComponent />
+          <SelectorComponent />
         </Toolbar>
       </AppBar>
     </Box>
