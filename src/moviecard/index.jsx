@@ -10,10 +10,23 @@ import FavoriteIcon from "@mui/icons-material/Favorite";
 import IconButton from "@mui/material/IconButton";
 import StarIcon from "@mui/icons-material/Star";
 import { getMovieByName } from "../utils/SearchMovieName";
+import { searchByLanguage } from "../utils/searchByLanguage";
 export default function MovieCard() {
-  const { movieList, searchMovie } = useSelector((state) => state.movie);
-  const searchMoviev = getMovieByName( movieList, searchMovie );
+  const { movieList, searchMovie, language } = useSelector(
+    (state) => state.movie
+  );
+  // Step 1: filter by search
+const filteredBySearch = searchMovie
+  ? getMovieByName(movieList, searchMovie)
+  : movieList;
+
+// Step 2: filter by language
+const finalMovies = language
+  ? searchByLanguage(filteredBySearch, language)
+  : movieList;
+
   return (
+    
     <div
       style={{
         display: "flex",
@@ -23,8 +36,8 @@ export default function MovieCard() {
         gap: "10px", // space between cards
       }}
     >
-      {searchMoviev?.length > 0 &&
-        searchMoviev.map((movie) => (
+      {
+        finalMovies.map((movie) => (
           <Card
             key={movie.id}
             sx={{

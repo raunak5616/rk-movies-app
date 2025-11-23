@@ -1,16 +1,16 @@
 import * as React from "react";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
+import { setLanguage } from "../../slice/movieSlice";
 
 export default function SelectorComponent() {
-  const [Language, setLanguage] = React.useState("");
   const gerne = useSelector((state) => state.movie.language);
-
+  const dispatch = useDispatch();
   const handleChange = (event) => {
-    setLanguage(event.target.value);
+    dispatch(setLanguage(event.target.value));
   };
 
   return (
@@ -20,7 +20,7 @@ export default function SelectorComponent() {
           minWidth: 180,
           padding: 1,
         }}
-        >
+      >
         <InputLabel
           id="demo-simple-select-helper-label"
           sx={{
@@ -28,7 +28,7 @@ export default function SelectorComponent() {
             "&.Mui-focused": {
               color: "white",
             },
-            padding : 0.5
+            padding: 0.5,
           }}
         >
           Language
@@ -37,7 +37,7 @@ export default function SelectorComponent() {
         <Select
           labelId="demo-label"
           id="demo-select"
-          value={Language}
+          value={gerne}
           label="Language"
           onChange={handleChange}
           sx={{
@@ -49,7 +49,6 @@ export default function SelectorComponent() {
             transition: "all 0.3s ease",
             fontSize: "15px",
             fontWeight: 500,
-            
 
             "&:hover": {
               boxShadow: "0 4px 14px rgba(0,0,0,0.15)",
@@ -60,10 +59,9 @@ export default function SelectorComponent() {
             },
           }}
         >
-          {gerne?.length > 0 &&
-            gerne.map((lan, index) => (
+          {
+            Object.values(gerne).map((lan, index) => (
               <MenuItem
-                key={index}
                 value={lan}
                 sx={{
                   fontSize: "15px",
