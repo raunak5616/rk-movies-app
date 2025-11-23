@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useEffect } from "react";
 import { styled, alpha } from "@mui/material/styles";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
@@ -9,6 +10,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import SelectorComponent from "../Selector";
 import { setSearchMovie } from "../../slice/movieSlice";
 import { useDispatch, useSelector } from "react-redux";
+import { getAllgerne } from '../../api';
 // import {RalewayWoff2} from './fonts/Raleway-Regular.woff2';
 
 
@@ -56,7 +58,13 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
 }));
 
 export default function Navbar() {
+  
   const dispatch = useDispatch();
+  useEffect(()=>{
+  dispatch(getAllgerne());
+},[dispatch])
+const gerne = useSelector(state=> state.movie.language)
+console.log(gerne)
   const { searchMovie } = useSelector((state) => state.movie);
 
   const movieSearch = (e) => {
@@ -103,8 +111,6 @@ export default function Navbar() {
           <Box sx={{ flexGrow: 1 }} />
 
           {/* 🔵 DROPDOWNS */}
-          <SelectorComponent />
-          <SelectorComponent />
           <SelectorComponent />
         </Toolbar>
       </AppBar>

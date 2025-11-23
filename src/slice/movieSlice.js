@@ -3,6 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 const initialState = {
   movieList: [],
   searchMovie: '',
+  language:'',
 };
 
 const movieSlice = createSlice({
@@ -14,9 +15,12 @@ const movieSlice = createSlice({
     },
     setSearchMovie:(state,action)=>{
         state.searchMovie=action.payload;
-        }
+        },
+    setLanguage:(state,action)=>{
+      state.language=action.payload;
+    }
   },
 });
 
-export const { setMovieList,setSearchMovie } = movieSlice.actions; // action
+export const { setMovieList,setSearchMovie,setLanguage } = movieSlice.actions; // action
 export default movieSlice.reducer; // reducer

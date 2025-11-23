@@ -1,34 +1,82 @@
 import * as React from "react";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
-
+import { useSelector } from "react-redux";
 import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
 
 export default function SelectorComponent() {
-  const [age, setAge] = React.useState("");
+  const [Language, setLanguage] = React.useState("");
+  const gerne = useSelector((state) => state.movie.language);
 
   const handleChange = (event) => {
-    setAge(event.target.value);
+    setLanguage(event.target.value);
   };
 
   return (
     <div>
-      <FormControl sx={{ minWidth: 100 }}>
-        <InputLabel id="demo-simple-select-helper-label">Age</InputLabel>
-        <Select
-          labelId="demo-simple-select-helper-label"
-          id="demo-simple-select-helper"
-          value={age}
-          label="Age"
-          onChange={handleChange}
+      <FormControl
+        sx={{
+          minWidth: 180,
+          padding: 1,
+        }}
         >
-          <MenuItem value="">
-            <em>None</em>
-          </MenuItem>
-          <MenuItem value={10}>Ten</MenuItem>
-          <MenuItem value={20}>Twenty</MenuItem>
-          <MenuItem value={30}>Thirty</MenuItem>
+        <InputLabel
+          id="demo-simple-select-helper-label"
+          sx={{
+            color: "white",
+            "&.Mui-focused": {
+              color: "white",
+            },
+            padding : 0.5
+          }}
+        >
+          Language
+        </InputLabel>
+
+        <Select
+          labelId="demo-label"
+          id="demo-select"
+          value={Language}
+          label="Language"
+          onChange={handleChange}
+          sx={{
+            color: "#222",
+            background: "rgba(255, 255, 255, 0.12)",
+            borderRadius: "12px",
+            boxShadow: "0 2px 10px rgba(0,0,0,0.08)",
+            px: 1,
+            transition: "all 0.3s ease",
+            fontSize: "15px",
+            fontWeight: 500,
+            
+
+            "&:hover": {
+              boxShadow: "0 4px 14px rgba(0,0,0,0.15)",
+            },
+
+            "& .MuiSelect-icon": {
+              color: "#ffffffff",
+            },
+          }}
+        >
+          {gerne?.length > 0 &&
+            gerne.map((lan, index) => (
+              <MenuItem
+                key={index}
+                value={lan}
+                sx={{
+                  fontSize: "15px",
+                  borderRadius: "8px",
+                  "&:hover": {
+                    backgroundColor: "#f0f4ff",
+                    color: "#1a73e8",
+                  },
+                }}
+              >
+                {lan}
+              </MenuItem>
+            ))}
         </Select>
       </FormControl>
     </div>
