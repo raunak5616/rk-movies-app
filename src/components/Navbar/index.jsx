@@ -10,7 +10,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import SelectorComponent from "../Selector";
 import { setSearchMovie } from "../../slice/movieSlice";
 import { useDispatch, useSelector } from "react-redux";
-import { getAllgerne } from '../../api';
+import { getAllLanguages  } from '../../api';
 // import {RalewayWoff2} from './fonts/Raleway-Regular.woff2';
 
 
@@ -60,9 +60,9 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
 export default function Navbar() {
   
   const dispatch = useDispatch();
-  useEffect(()=>{
-  dispatch(getAllgerne());
-},[dispatch])
+  useEffect(() => {
+  dispatch(getAllLanguages());
+}, [dispatch]);
 const gerne = useSelector(state=> state.movie.language)
 console.log(gerne)
   const { searchMovie } = useSelector((state) => state.movie);

@@ -1,25 +1,29 @@
 import axios from 'axios';
-import {setLanguage, setMovieList} from '../slice/movieSlice'
+import {
+  setMovieList,
+  setAvailableLanguages
+} from '../slice/movieSlice';
+
 const url = "https://api.themoviedb.org/3/movie/popular?api_key=989edc9c657a157eed76b537d0eba030";
-export const getMovies=()=> async dispatch =>{
-    try{
-        const response = await axios.get(url);
-        dispatch(setMovieList(response.data.results));
 
-    }catch(err){
-        return err;
-    }
-}
-export const getAllgerne = () => async dispatch =>{
-    try{
-        const {data} = await axios.get(url);
-        const languages = data.results.map(item => item.original_language);
+// fetch all movies
+export const getMovies = () => async dispatch => {
+  try {
+    const response = await axios.get(url);
+    dispatch(setMovieList(response.data.results));
+  } catch (err) {
+    console.error(err);
+  }
+};
 
-    // remove duplicate languages
+// fetch all unique languages
+export const getAllLanguages = () => async dispatch => {
+  try {
+    const response = await axios.get(url);
+    const languages = response.data.results.map(item => item.original_language);
     const uniqueLanguages = [...new Set(languages)];
-
-    dispatch(setLanguage(uniqueLanguages));
-    }catch(err){
-        return err;
-    }
-}
+    dispatch(setAvailableLanguages(uniqueLanguages));
+  } catch (err) {
+    console.error(err);
+  }
+};

@@ -12,18 +12,19 @@ import StarIcon from "@mui/icons-material/Star";
 import { getMovieByName } from "../utils/SearchMovieName";
 import { searchByLanguage } from "../utils/searchByLanguage";
 export default function MovieCard() {
-  const { movieList, searchMovie, language } = useSelector(
+  const { movieList, searchMovie, selectedLanguage } = useSelector(
     (state) => state.movie
   );
   // Step 1: filter by search
-const filteredBySearch = searchMovie
-  ? getMovieByName(movieList, searchMovie)
-  : movieList;
+const filteredMovies = movieList
+  .filter(movie =>
+    !searchMovie || movie.title.toLowerCase().includes(searchMovie.toLowerCase())
+  )
+  .filter(movie =>
+    selectedLanguage === "all" || movie.original_language === selectedLanguage
+  );
 
-// Step 2: filter by language
-const finalMovies = language
-  ? searchByLanguage(filteredBySearch, language)
-  : movieList;
+
 
   return (
     
@@ -37,7 +38,7 @@ const finalMovies = language
       }}
     >
       {
-        finalMovies.map((movie) => (
+        filteredMovies.map((movie) => (
           <Card
             key={movie.id}
             sx={{

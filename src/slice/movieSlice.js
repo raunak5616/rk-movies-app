@@ -2,8 +2,9 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
   movieList: [],
-  searchMovie: '',
-  language:'',
+  searchMovie: "",
+  availableLanguages: [],   // all languages from API
+  selectedLanguage: "all",  // default selected
 };
 
 const movieSlice = createSlice({
@@ -13,14 +14,23 @@ const movieSlice = createSlice({
     setMovieList: (state, action) => {
       state.movieList = action.payload;
     },
-    setSearchMovie:(state,action)=>{
-        state.searchMovie=action.payload;
-        },
-    setLanguage:(state,action)=>{
-      state.language=action.payload;
-    }
+    setSearchMovie: (state, action) => {
+      state.searchMovie = action.payload;
+    },
+    setAvailableLanguages: (state, action) => {
+      state.availableLanguages = action.payload;
+    },
+    setSelectedLanguage: (state, action) => {
+      state.selectedLanguage = action.payload;
+    },
   },
 });
 
-export const { setMovieList,setSearchMovie,setLanguage } = movieSlice.actions; // action
-export default movieSlice.reducer; // reducer
+export const {
+  setMovieList,
+  setSearchMovie,
+  setAvailableLanguages,
+  setSelectedLanguage,
+} = movieSlice.actions;
+
+export default movieSlice.reducer;

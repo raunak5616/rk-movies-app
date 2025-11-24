@@ -1,10 +1,9 @@
 export const searchByLanguage = (movies, value) => {
-  const filteredMovie =
-    movies?.length > 0
-      ? movies.filter((movie) =>
-          movie?.original_language?.toLowerCase() === value
-        )
-      : movies;
+    if(movies?.length > 0)
+       { 
+        return movies.filter((movie) =>movie?.original_language=== value)
+      }
+      
 
-  return filteredMovie;
+  return movies;
 };
